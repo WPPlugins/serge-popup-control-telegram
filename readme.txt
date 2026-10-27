@@ -1,45 +1,54 @@
 === Serge Popup Control for Telegram ===
 Contributors: serge2addplugin
-Tags: popup, marketing, automation, rest-api
+Tags: popup, telegram, announcement, notification, remote control
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.6
+Stable tag: 1.3.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Create and manage WordPress popups in wp-admin, or control them remotely via Telegram using an optional external AWS backend.
+Show, change or switch off a website popup straight from Telegram - no login needed. Or manage popups in wp-admin. Free for 30 days.
 
 == Description ==
 
 This plugin is not affiliated with, endorsed by or sponsored by Telegram. "Telegram" is used only to describe the messaging service it can optionally connect to.
 
-Popup Control stores popups as application data (not blog content) in dedicated database tables and exposes them through:
+Your website needs a quick announcement - a sale, a closed day, new opening hours, an event? With Serge Popup Control for Telegram you open Telegram on your phone, type a title and a short text, and the popup is live on your website within seconds. Just as easy to switch off again. No laptop, no wp-admin login, no page builder.
 
-* A wp-admin UI (Popup Control menu) to create and manage popups.
-* A REST API (`/wp-json/popup-control/v1/popups`) so external systems can manage the same popups programmatically.
+= Why use it? =
 
-Both access paths share a single `PopupService`, so there is only one implementation of validation, persistence and business rules.
+* **Update your site from anywhere** - on the train, in the shop, on the couch. If you can send a chat message, you can change your popup.
+* **Fast** - a popup is just a title and a text. Two fields, one tap.
+* **Auto-off date** - after saving, reply with a date (e.g. `01.12.27`) and the popup switches itself off that evening. No more forgotten Black Friday banners.
+* **Switch off instantly** - one tap on "Disable Popup" in Telegram.
+* **Simple for non-technical people** - great for small businesses, clubs, restaurants, shops and freelancers who want to change their message without touching WordPress.
+* **Prefer wp-admin?** Popups can also be created, enabled, disabled and deleted in the "Popup Control" menu. That part works without Telegram and without any account, and is free forever.
 
-= External service required for Telegram control (important) =
+= How it works =
 
-Managing popups via Telegram is optional, but it requires connecting this plugin to an external, third-party backend that we operate (hosted on AWS, in the `eu-central-1` region) and that talks to the Telegram Bot API on your behalf. This is not a local, self-hosted feature - your site's domain and a Telegram chat identifier are sent to and stored on that external server so it can authenticate your Telegram messages and manage popups on your site. See the in-plugin "Privacy & Data" page (Popup Control -> Privacy & Data) for the full, itemized breakdown of what is stored, why, for how long, and how to have it deleted.
+1. Install and activate the plugin.
+2. Open "Popup Control" -> "Telegram Connection" and send `/connect` to the Telegram bot.
+3. Paste the pairing code from Telegram into the plugin page, tick the consent checkbox and confirm.
+4. In Telegram, tap "🔘 Popup", enter title and text, done.
 
-**This external service is free to use for the first 30 days (a free trial) and costs €2.49/month afterwards**, billed via Stripe. You can cancel anytime from within Telegram (the "💳 Abo" button opens the Stripe customer portal for active subscribers). If you don't subscribe after the trial ends, Telegram-based popup management simply stops working - your existing popups and all other wp-admin functionality of this plugin keep working normally, entirely for free, with or without this optional integration.
+= Try it free, then pay what a coffee costs =
 
-You must explicitly tick a consent checkbox on the "Telegram Connection" admin page before any data is sent to this external service - nothing is transmitted automatically on plugin activation.
+Telegram control is free for the first 30 days, no strings attached. If it makes your life easier, keep it for €2.49 per month - about one coffee. Subscribing happens in Telegram via the "💳 Abo" button (secure checkout by Stripe), and you can cancel at any time in the same place. If you decide not to continue, only the Telegram remote control pauses; your popups and everything in wp-admin keep working exactly as before.
 
-This initial version implements:
+= For developers =
 
-* `POST /wp-json/popup-control/v1/popups` - create/update a popup (used by the Telegram bot).
-* An "All Popups" admin page listing existing popups with Enable/Disable and Delete actions, plus a "New Popup" button (a simple title + description form) so popups can be created directly in wp-admin, in addition to sending `/popup` to the Telegram bot.
-* Two authentication modes for the REST API:
-  * WordPress cookie session + nonce + the `manage_popup_control` capability (used automatically by the admin UI).
-  * A Bearer API token, established through a Telegram pairing flow (Popup Control -> Telegram Connection), for external/Telegram-driven systems. See docs/telegram-connection-architecture.md in the repository for the full design.
+* A REST API (`/wp-json/popup-control/v1/popups`) manages the same popups programmatically.
+* Authentication via WordPress cookie + nonce + the `manage_popup_control` capability (used by the admin UI), or a Bearer token created by the Telegram pairing flow.
+* Popups are stored in dedicated database tables, not as posts, so they never show up in your blog content.
+
+= Privacy =
+
+Nothing is sent anywhere until you tick the consent checkbox on the "Telegram Connection" page. See "External services" below and the in-plugin "Privacy & Data" page (Popup Control -> Privacy & Data) for exactly what is stored, why, for how long and how to have it deleted.
 
 == External services ==
 
-Telegram control is optional. Nothing is sent to any external service unless you tick the consent checkbox on Popup Control -> Telegram Connection and submit a pairing code.
+Telegram control is optional and requires an external service operated by the plugin author. Nothing is sent to any external service unless you tick the consent checkbox on Popup Control -> Telegram Connection and submit a pairing code. The Telegram remote control is free for the first 30 days and costs €2.49/month afterwards (billed via Stripe, cancellable at any time); all wp-admin features remain free.
 
 = 1. Popup Control backend (AWS API, operated by the plugin author) =
 
@@ -69,6 +78,10 @@ Telegram control is optional. Nothing is sent to any external service unless you
 4. In Telegram, tap the "🔘 Popup" button to create your first popup.
 
 == Changelog ==
+
+= 1.3.7 =
+* Rewrote the plugin description to focus on the benefits of controlling popups via Telegram, with a clearer free-trial and pricing explanation.
+* Updated tags and short description.
 
 = 1.3.6 =
 * Renamed to "Serge Popup Control for Telegram" (slug and text domain `serge-popup-control-telegram`) to avoid the restricted term "plugin" in name and slug.
