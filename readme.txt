@@ -4,7 +4,7 @@ Tags: popup, telegram, announcement, notification, remote control
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.7
+Stable tag: 1.3.8
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,11 @@ Your website needs a quick announcement - a sale, a closed day, new opening hour
 3. Paste the pairing code from Telegram into the plugin page, tick the consent checkbox and confirm.
 4. In Telegram, tap "🔘 Popup", enter title and text, done.
 
+= Video tutorials =
+
+* [Step 1: Register your Telegram bot and connect it to the plugin](https://youtu.be/i62oVnitrkE)
+* [Step 2: Create and manage your popup in Telegram](https://youtu.be/LpeyQ9sYs-k)
+
 = Try it free, then pay what a coffee costs =
 
 Telegram control is free for the first 30 days, no strings attached. If it makes your life easier, keep it for €2.49 per month - about one coffee. Subscribing happens in Telegram via the "💳 Abo" button (secure checkout by Stripe), and you can cancel at any time in the same place. If you decide not to continue, only the Telegram remote control pauses; your popups and everything in wp-admin keep working exactly as before.
@@ -52,7 +57,7 @@ Telegram control is optional and requires an external service operated by the pl
 
 = 1. Popup Control backend (AWS API, operated by the plugin author) =
 
-* What it is / why: a hosted API (AWS API Gateway + Lambda + DynamoDB, region eu-central-1) that receives your Telegram messages via the bot and forwards popup commands to your site.
+* What it is / why: a hosted API (AWS region eu-central-1) that receives your Telegram messages via the bot and forwards popup commands to your site.
 * Data sent: when you submit the pairing code, your site's domain/URL and the pairing code are sent to the `/connections/confirm` endpoint. Afterwards the backend stores your site domain, your Telegram chat ID, the plan/trial state, and the popup title/description you enter in Telegram.
 * When: once on connecting, and whenever you use the Telegram bot.
 * Terms of Service: https://gitlab.com/sergeyonny/popup-control-for-telegram/-/blob/main/docs/legal/terms.md
@@ -78,6 +83,9 @@ Telegram control is optional and requires an external service operated by the pl
 4. In Telegram, tap the "🔘 Popup" button to create your first popup.
 
 == Changelog ==
+
+= 1.3.8 =
+* Added links to two video tutorials (Telegram bot setup and pairing, and everyday use in Telegram) to the plugin description.
 
 = 1.3.7 =
 * Rewrote the plugin description to focus on the benefits of controlling popups via Telegram, with a clearer free-trial and pricing explanation.
