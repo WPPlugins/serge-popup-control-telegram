@@ -4,7 +4,7 @@ Tags: popup, telegram, announcement, notification, remote control
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.3.8
+Stable tag: 1.3.9
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -82,7 +82,14 @@ Telegram control is optional and requires an external service operated by the pl
 3. Go to Popup Control -> Telegram Connection to pair this site with your Telegram bot.
 4. In Telegram, tap the "🔘 Popup" button to create your first popup.
 
+== Screenshots ==
+
+1. Control your website popup from Telegram - type a title and text, and it goes live on your site.
+
 == Changelog ==
+
+= 1.3.9 =
+* Added a plugin screenshot to the WordPress.org plugin page.
 
 = 1.3.8 =
 * Added links to two video tutorials (Telegram bot setup and pairing, and everyday use in Telegram) to the plugin description.

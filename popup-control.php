@@ -3,7 +3,7 @@
  * Plugin Name: Serge Popup Control for Telegram
  * Plugin URI:  https://gitlab.com/sergeyonny/popup-control-for-telegram
  * Description: Remote-controllable popups for WordPress. Manage popups locally in wp-admin for free, or optionally control them via Telegram using our external AWS-hosted backend (free 30-day trial, then €2.49/month).
- * Version:     1.3.8
+ * Version:     1.3.9
  * Requires at least: 6.2
  * Requires PHP: 7.4
  * Author:      Serge Rotärmel
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('POPUP_CONTROL_VERSION', '1.3.8');
+define('POPUP_CONTROL_VERSION', '1.3.9');
 define('POPUP_CONTROL_FILE', __FILE__);
 define('POPUP_CONTROL_DIR', plugin_dir_path(__FILE__));
 define('POPUP_CONTROL_URL', plugin_dir_url(__FILE__));
