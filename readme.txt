@@ -4,7 +4,7 @@ Tags: popup, telegram, announcement, notification, remote control
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.3.11
+Stable tag: 1.3.12
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -87,6 +87,9 @@ Telegram control is optional and requires an external service operated by the pl
 1. Control your website popup from Telegram - type a title and text, and it goes live on your site.
 
 == Changelog ==
+
+= 1.3.12 =
+* Improved compatibility with asset optimizers (e.g. Hummingbird, WP Rocket): popups now also initialize when the script is deferred or delayed until after DOMContentLoaded.
 
 = 1.3.11 =
 * Minimum required PHP version raised to 8.2 (older versions no longer receive security fixes).

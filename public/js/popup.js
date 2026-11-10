@@ -36,7 +36,7 @@
         markDismissed(id);
     }
 
-    document.addEventListener('DOMContentLoaded', function () {
+    function init() {
         window.PopupControlPopups.forEach(function (popup) {
             var el = document.getElementById('popup-control-popup-' + popup.id);
 
@@ -79,6 +79,14 @@
                 setTimeout(reveal, delayMs);
             }
         });
-    });
+    }
+
+    // Optimizers (Hummingbird, WP Rocket, ...) may defer/delay this script until
+    // after DOMContentLoaded, so run immediately if the DOM is already parsed.
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+    } else {
+        init();
+    }
 })();
 
