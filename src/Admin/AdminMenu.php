@@ -46,6 +46,7 @@ class AdminMenu
     private const PAGE_HOWTO = 'popup-control-howto';
     private const PAGE_PRIVACY = 'popup-control-privacy';
     private const PAGE_NEW_POPUP = 'popup-control-new';
+    private const PAGE_EDIT_POPUP = 'popup-control-edit';
 
     /**
      * The Telegram bot's public @username (without the @). There is only
@@ -100,6 +101,15 @@ class AdminMenu
             'manage_popup_control',
             self::PAGE_NEW_POPUP,
             [$this, 'render_new_popup_page']
+        );
+
+        add_submenu_page(
+            '',
+            __('Edit Popup', 'serge-popup-control-telegram'),
+            __('Edit Popup', 'serge-popup-control-telegram'),
+            'manage_popup_control',
+            self::PAGE_EDIT_POPUP,
+            [$this, 'render_edit_popup_page']
         );
 
         add_submenu_page(
@@ -268,6 +278,118 @@ class AdminMenu
             );
             wp_safe_redirect(add_query_arg(
                 ['page' => self::PAGE_NEW_POPUP, 'create_failed' => '1'],
+                admin_url('admin.php')
+            ));
+            exit;
+        }
+
+        wp_safe_redirect(admin_url('admin.php?page=popup-control'));
+        exit;
+    }
+
+    /**
+     * Edit form for an existing popup (title + description only). Other
+     * content fields and display rules are preserved on save.
+     */
+    public function render_edit_popup_page(): void
+    {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only lookup of the popup to display.
+        $id = isset($_GET['id']) ? (int) $_GET['id'] : 0;
+        $popup = $id > 0 ? (new PopupService())->find($id) : null;
+
+        if ($popup === null) {
+            wp_die(esc_html__('Popup not found.', 'serge-popup-control-telegram'), 404);
+        }
+
+        $error = null;
+        $key = 'popup_control_update_error_' . get_current_user_id();
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only UI flag.
+        if (!empty($_GET['update_failed'])) {
+            $error = get_transient($key) ?: __('Could not update the popup.', 'serge-popup-control-telegram');
+            delete_transient($key);
+        }
+        ?>
+        <div class="wrap popup-control-wrap">
+            <h1><?php esc_html_e('Edit Popup', 'serge-popup-control-telegram'); ?></h1>
+
+            <?php if ($error) : ?>
+                <div class="notice notice-error"><p><?php echo esc_html($error); ?></p></div>
+            <?php endif; ?>
+
+            <form method="post" action="<?php echo esc_url(admin_url('admin-post.php')); ?>">
+                <input type="hidden" name="action" value="popup_control_update_popup">
+                <input type="hidden" name="id" value="<?php echo esc_attr((string) $id); ?>">
+                <?php wp_nonce_field('popup_control_update_popup_' . $id); ?>
+                <table class="form-table">
+                    <tr>
+                        <th scope="row">
+                            <label for="pc-edit-title"><?php esc_html_e('Title', 'serge-popup-control-telegram'); ?></label>
+                        </th>
+                        <td>
+                            <input type="text" id="pc-edit-title" name="title" class="regular-text" required value="<?php echo esc_attr((string) ($popup['title'] ?? '')); ?>">
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="pc-edit-description"><?php esc_html_e('Description', 'serge-popup-control-telegram'); ?></label>
+                        </th>
+                        <td>
+                            <textarea id="pc-edit-description" name="description" class="large-text" rows="5"><?php echo esc_textarea((string) ($popup['content']['body'] ?? '')); ?></textarea>
+                        </td>
+                    </tr>
+                </table>
+                <p class="submit">
+                    <button type="submit" class="button button-primary"><?php esc_html_e('Save', 'serge-popup-control-telegram'); ?></button>
+                    <a href="<?php echo esc_url(admin_url('admin.php?page=popup-control')); ?>" class="button"><?php esc_html_e('Cancel', 'serge-popup-control-telegram'); ?></a>
+                </p>
+            </form>
+        </div>
+        <?php
+    }
+
+    /**
+     * Handles the "Edit Popup" form submission. Name, status, button and
+     * display rules of the existing popup are kept unchanged.
+     */
+    public function handle_update_popup(): void
+    {
+        $id = isset($_POST['id']) ? (int) $_POST['id'] : 0;
+
+        check_admin_referer('popup_control_update_popup_' . $id);
+
+        if (!current_user_can('manage_popup_control')) {
+            wp_die(esc_html__('You are not allowed to do this.', 'serge-popup-control-telegram'), 403);
+        }
+
+        $service = new PopupService();
+        $existing = $id > 0 ? $service->find($id) : null;
+
+        if ($existing === null) {
+            wp_die(esc_html__('Popup not found.', 'serge-popup-control-telegram'), 404);
+        }
+
+        $title = isset($_POST['title']) ? sanitize_text_field(wp_unslash($_POST['title'])) : '';
+        $description = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
+
+        $content = is_array($existing['content'] ?? null) ? $existing['content'] : [];
+        $content['body'] = $description;
+
+        $result = $service->update($id, [
+            'name' => (string) ($existing['name'] ?? $title),
+            'title' => $title,
+            'status' => (string) ($existing['status'] ?? 'inactive'),
+            'content' => $content,
+            'display_rules' => is_array($existing['display_rules'] ?? null) ? $existing['display_rules'] : [],
+        ]);
+
+        if (is_wp_error($result)) {
+            set_transient(
+                'popup_control_update_error_' . get_current_user_id(),
+                $result->get_error_message(),
+                MINUTE_IN_SECONDS
+            );
+            wp_safe_redirect(add_query_arg(
+                ['page' => self::PAGE_EDIT_POPUP, 'id' => $id, 'update_failed' => '1'],
                 admin_url('admin.php')
             ));
             exit;

@@ -55,6 +55,7 @@ class Plugin
         add_action('admin_post_popup_control_toggle_popup', [$admin_menu, 'handle_toggle_popup']);
         add_action('admin_post_popup_control_create_popup', [$admin_menu, 'handle_create_popup']);
         add_action('admin_post_popup_control_delete_popup', [$admin_menu, 'handle_delete_popup']);
+        add_action('admin_post_popup_control_update_popup', [$admin_menu, 'handle_update_popup']);
 
         add_action('rest_api_init', [$this, 'register_rest_routes']);
         add_action('admin_enqueue_scripts', [$this, 'enqueue_admin_assets']);

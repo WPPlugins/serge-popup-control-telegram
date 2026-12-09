@@ -45,8 +45,8 @@ class PopupListPage
                 <table class="widefat striped">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Name', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Title', 'serge-popup-control-telegram'); ?></th>
+                            <th><?php esc_html_e('Description', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Status', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Updated', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Action', 'serge-popup-control-telegram'); ?></th>
@@ -57,6 +57,9 @@ class PopupListPage
                             $id = (int) ($popup['id'] ?? 0);
                             $status = $popup['status'] ?? '';
                             $is_active = $status === 'active';
+                            $content = json_decode((string) ($popup['content'] ?? ''), true);
+                            $description = is_array($content) && isset($content['body']) ? (string) $content['body'] : '';
+                            $edit_url = admin_url('admin.php?page=popup-control-edit&id=' . $id);
                             $toggle_url = wp_nonce_url(
                                 admin_url('admin-post.php?action=popup_control_toggle_popup&id=' . $id),
                                 'popup_control_toggle_popup_' . $id
@@ -67,11 +70,14 @@ class PopupListPage
                             );
                             ?>
                             <tr>
-                                <td><?php echo esc_html($popup['name'] ?? ''); ?></td>
                                 <td><?php echo esc_html($popup['title'] ?? ''); ?></td>
+                                <td><?php echo esc_html(wp_trim_words($description, 25)); ?></td>
                                 <td><?php echo esc_html($status); ?></td>
                                 <td><?php echo esc_html($popup['updated_at'] ?? ''); ?></td>
                                 <td>
+                                    <a href="<?php echo esc_url($edit_url); ?>" class="button button-small">
+                                        <?php esc_html_e('Edit', 'serge-popup-control-telegram'); ?>
+                                    </a>
                                     <a href="<?php echo esc_url($toggle_url); ?>" class="button button-small">
                                         <?php echo $is_active
                                             ? esc_html__('Disable', 'serge-popup-control-telegram')
