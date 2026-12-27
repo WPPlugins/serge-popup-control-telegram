@@ -40,8 +40,8 @@ if (!defined('ABSPATH')) {
  */
 class AdminMenu
 {
-    private const OPTION_INSTALLATION_ID = 'popup_control_installation_id';
-    private const OPTION_CONSENT_GIVEN_AT = 'popup_control_consent_given_at';
+    public const OPTION_INSTALLATION_ID = 'popup_control_installation_id';
+    public const OPTION_CONSENT_GIVEN_AT = 'popup_control_consent_given_at';
     private const PAGE_CONNECT = 'popup-control-connect';
     private const PAGE_HOWTO = 'popup-control-howto';
     private const PAGE_PRIVACY = 'popup-control-privacy';
@@ -858,13 +858,17 @@ class AdminMenu
         <ul style="list-style:disc;margin-left:1.5em;">
             <li><?php esc_html_e('This site\'s domain name (e.g. example.com) - so the backend knows which site to manage popups on.', 'serge-popup-control-telegram'); ?></li>
             <li><?php esc_html_e('The Telegram chat ID of the admin who ran /connect - so the backend knows which Telegram chat is allowed to manage this site.', 'serge-popup-control-telegram'); ?></li>
-            <li><?php esc_html_e('A randomly generated installation ID (stored only in this site\'s own database, not tied to any WordPress user account) - a technical identifier, not personal data on its own.', 'serge-popup-control-telegram'); ?></li>
+            <li><?php esc_html_e('A randomly generated installation ID (also stored in this site\'s own database, not tied to any WordPress user account) - a technical identifier, not personal data on its own.', 'serge-popup-control-telegram'); ?></li>
             <li><?php esc_html_e('The pairing code, stored encrypted at rest (AES-256-GCM) - it also acts as the access token our backend uses to manage popups on this site.', 'serge-popup-control-telegram'); ?></li>
             <li><?php esc_html_e('Timestamp and confirmation of the consent given on this page, as a durable record of that consent.', 'serge-popup-control-telegram'); ?></li>
-            <li><?php esc_html_e('The title and description of the popup you manage via Telegram (the "🔘 Popup" button/Mini App, or the /popup chat command) - whatever text you choose to include.', 'serge-popup-control-telegram'); ?></li>
             <li><?php esc_html_e('The current plan (free). It is also stored in this site\'s own database. If you connected or subscribed before Telegram control became free: additionally the former trial end date and, for subscribers, your Stripe customer ID, subscription ID and subscription status.', 'serge-popup-control-telegram'); ?></li>
             <li><?php esc_html_e('If you tap a vote button under "⭐ Plus" in the bot: one anonymous total per option. Neither your chat ID nor your domain is stored with the vote.', 'serge-popup-control-telegram'); ?></li>
         </ul>
+        <p><?php esc_html_e('The title and description you enter in Telegram are only passed on to this site and stored here, not in our backend.', 'serge-popup-control-telegram'); ?></p>
+        <p><?php esc_html_e('If something goes wrong, our backend writes a technical error log. It can contain your domain or a technical ID, but not your Telegram chat ID.', 'serge-popup-control-telegram'); ?></p>
+
+        <h2><?php esc_html_e('Visitors of your website', 'serge-popup-control-telegram'); ?></h2>
+        <p><?php esc_html_e('When a visitor closes a popup, their browser remembers this in its session storage (an entry named "popup_control_dismissed_" plus the popup number), so the popup does not reappear in the same tab. The entry stays on the visitor\'s device, is not sent to us and disappears when the tab is closed. The plugin sets no cookies for visitors and does not track them.', 'serge-popup-control-telegram'); ?></p>
 
         <h2><?php esc_html_e('Existing subscriptions (Stripe)', 'serge-popup-control-telegram'); ?></h2>
         <p><?php esc_html_e('Telegram control is free and nothing is sold at the moment. Only subscriptions concluded earlier are still handled by Stripe (Stripe Payments Europe, Ltd.) until they are cancelled; our backend then receives Stripe\'s webhook events (e.g. "subscription canceled") - never any card data. You can cancel via the "⭐ Plus" button in Telegram.', 'serge-popup-control-telegram'); ?></p>
@@ -877,6 +881,7 @@ class AdminMenu
 
         <h2><?php esc_html_e('Retention and deletion', 'serge-popup-control-telegram'); ?></h2>
         <p><?php esc_html_e('An unconfirmed pairing code automatically expires and is deleted after 15 minutes. Once confirmed, the connection record is kept until you ask us to delete it. Connecting the same Telegram chat to another site deactivates the previous connection but does not delete its record. To have your data deleted, write to the contact address in our privacy policy (linked on the plugin page on WordPress.org) and name your domain. Uninstalling this plugin (not just deactivating it) permanently deletes all locally stored plugin data, including popups and the connection record, from this site\'s own database.', 'serge-popup-control-telegram'); ?></p>
+        <p><?php esc_html_e('Error logs are deleted after 30 days. Data deleted from our backend can remain in automatic backups for up to 35 more days.', 'serge-popup-control-telegram'); ?></p>
 
         <h2><?php esc_html_e('External service', 'serge-popup-control-telegram'); ?></h2>
         <p><?php esc_html_e('This plugin communicates with our own AWS-hosted backend (not a third-party SaaS product) solely to implement the Telegram popup management feature described above. No data is sent anywhere unless you actively complete the Telegram Connection flow and tick the consent checkbox - nothing is transmitted automatically on plugin activation.', 'serge-popup-control-telegram'); ?></p>

@@ -2,6 +2,8 @@
 
 namespace PopupControl\Database;
 
+use PopupControl\Admin\AdminMenu;
+
 if (!defined('ABSPATH')) {
     exit;
 }
@@ -100,6 +102,8 @@ class Schema
         $wpdb->query($wpdb->prepare('DROP TABLE IF EXISTS %i', $connections_table));
 
         delete_option(self::OPTION_DB_VERSION);
+        delete_option(AdminMenu::OPTION_INSTALLATION_ID);
+        delete_option(AdminMenu::OPTION_CONSENT_GIVEN_AT);
 
         self::remove_capabilities();
     }

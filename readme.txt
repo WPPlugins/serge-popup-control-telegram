@@ -4,7 +4,7 @@ Tags: popup, announcement, holiday notice, opening hours, telegram
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.0
+Stable tag: 1.4.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -62,7 +62,7 @@ Telegram control is optional and requires an external service operated by the pl
 = 1. Popup Control backend (AWS API, operated by the plugin author) =
 
 * What it is / why: a hosted API (AWS region eu-central-1) that receives your Telegram messages via the bot and forwards popup commands to your site.
-* Data sent: when you submit the pairing code, your site's domain/URL and the pairing code are sent to the `/connections/confirm` endpoint. Afterwards the backend stores your site domain, your Telegram chat ID, the time of your consent, the plan (free), and forwards the popup title/description you enter in Telegram. If you vote on a planned feature in the bot, only an anonymous total is counted.
+* Data sent: when you submit the pairing code, your site's domain/URL and the pairing code are sent to the `/connections/confirm` endpoint. Afterwards the backend stores your site domain, your Telegram chat ID, the installation ID, the pairing code (encrypted), the time of your consent and the plan (free). The popup title/description you enter in Telegram is only forwarded to your site. If you vote on a planned feature in the bot, only an anonymous total is counted.
 * When: once on connecting, and whenever you use the Telegram bot.
 * Terms of Service: https://gitlab.com/sergeyonny/popup-control-for-telegram/-/blob/main/docs/legal/terms.md
 * Privacy Policy: https://gitlab.com/sergeyonny/popup-control-for-telegram/-/blob/main/docs/legal/privacy.md
@@ -119,6 +119,10 @@ Not yet. Connecting another website replaces the previous connection.
 4. The editor inside Telegram.
 
 == Changelog ==
+
+= 1.4.1 =
+* Corrected and extended the privacy text: installation ID, popup text, session storage for visitors, error logs and backups.
+* Deleting the plugin now also removes the installation ID and the time of your consent from your database.
 
 = 1.4.0 =
 * Telegram control is now free for one website. The 30-day trial and the subscription are gone.

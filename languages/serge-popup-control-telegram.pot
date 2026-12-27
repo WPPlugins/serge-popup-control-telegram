@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Serge Popup Control for Telegram 1.4.0\n"
+"Project-Id-Version: Serge Popup Control for Telegram 1.4.1\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 17:11+0100\n"
+"POT-Creation-Date: 2026-12-27 18:38+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -26,323 +26,340 @@ msgid "All Popups"
 msgstr ""
 
 #: src/Admin/AdminMenu.php:99 src/Admin/AdminMenu.php:100
-#: src/Admin/AdminMenu.php:203 src/Admin/PopupListPage.php:28
+#: src/Admin/AdminMenu.php:105 src/Admin/AdminMenu.php:217
+#: src/Admin/PopupListPage.php:28
 msgid "New Popup"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:108 src/Admin/AdminMenu.php:109
-#: src/Admin/AdminMenu.php:329
+#: src/Admin/AdminMenu.php:109 src/Admin/AdminMenu.php:110
+#: src/Admin/AdminMenu.php:115 src/Admin/AdminMenu.php:343
 msgid "Edit Popup"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:117 src/Admin/AdminMenu.php:118
-#: src/Admin/AdminMenu.php:780 src/Admin/AdminMenu.php:880
+#: src/Admin/AdminMenu.php:119 src/Admin/AdminMenu.php:120
+#: src/Admin/AdminMenu.php:794 src/Admin/AdminMenu.php:899
 msgid "Telegram Connection"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:131 src/Admin/AdminMenu.php:132
-#: src/Admin/AdminMenu.php:774 src/Admin/AdminMenu.php:931
+#: src/Admin/AdminMenu.php:133 src/Admin/AdminMenu.php:134
+#: src/Admin/AdminMenu.php:788 src/Admin/AdminMenu.php:950
 msgid "How-To"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:147 src/Admin/AdminMenu.php:148
-#: src/Admin/AdminMenu.php:758 src/Admin/AdminMenu.php:982
+#: src/Admin/AdminMenu.php:149 src/Admin/AdminMenu.php:150
+#: src/Admin/AdminMenu.php:772 src/Admin/AdminMenu.php:1001
 msgid "Privacy & Data"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:174 src/Admin/AdminMenu.php:260
-#: src/Admin/AdminMenu.php:386 src/Admin/AdminMenu.php:480
-#: src/Admin/AdminMenu.php:581
+#: src/Admin/AdminMenu.php:188 src/Admin/AdminMenu.php:274
+#: src/Admin/AdminMenu.php:400 src/Admin/AdminMenu.php:494
+#: src/Admin/AdminMenu.php:595
 msgid "You are not allowed to do this."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:198
+#: src/Admin/AdminMenu.php:212
 msgid "Could not create the popup."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:215 src/Admin/AdminMenu.php:342
+#: src/Admin/AdminMenu.php:229 src/Admin/AdminMenu.php:356
 #: src/Admin/PopupListPage.php:57
 msgid "Title"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:223 src/Admin/AdminMenu.php:350
+#: src/Admin/AdminMenu.php:237 src/Admin/AdminMenu.php:364
 #: src/Admin/PopupListPage.php:58
 msgid "Description"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:231 src/Admin/AdminMenu.php:358
+#: src/Admin/AdminMenu.php:245 src/Admin/AdminMenu.php:372
 msgid "Show until (optional)"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:235 src/Admin/AdminMenu.php:362
+#: src/Admin/AdminMenu.php:249 src/Admin/AdminMenu.php:376
 msgid "The popup switches itself off at the end of this day. Leave empty to show it until you disable it."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:240 src/Admin/AdminMenu.php:367
+#: src/Admin/AdminMenu.php:254 src/Admin/AdminMenu.php:381
 msgid "Save"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:241 src/Admin/AdminMenu.php:368
+#: src/Admin/AdminMenu.php:255 src/Admin/AdminMenu.php:382
 msgid "Cancel"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:317 src/Admin/AdminMenu.php:393
+#: src/Admin/AdminMenu.php:331 src/Admin/AdminMenu.php:407
 #: src/Popup/PopupService.php:173 src/Popup/PopupService.php:210
 #: src/Popup/PopupService.php:262 src/Popup/PopupService.php:314
 msgid "Popup not found."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:324
+#: src/Admin/AdminMenu.php:338
 msgid "Could not update the popup."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:452
+#: src/Admin/AdminMenu.php:466
 msgid "Please enter a valid date."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:456
+#: src/Admin/AdminMenu.php:470
 msgid "The \"Show until\" date must not be in the past."
 msgstr ""
 
 #. translators: %s: link to the connection page
-#: src/Admin/AdminMenu.php:542
+#: src/Admin/AdminMenu.php:556
 #, php-format
 msgid "Want to change your popup from your phone? %s - optional and free for one website."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:543
+#: src/Admin/AdminMenu.php:557
 msgid "Connect Telegram"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:557
+#: src/Admin/AdminMenu.php:571
 msgid "Please confirm the consent checkbox before submitting a pairing code."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:561
+#: src/Admin/AdminMenu.php:575
 msgid "Could not confirm the pairing code."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:599
+#: src/Admin/AdminMenu.php:613
 msgid "Please enter the pairing code the bot sent you."
 msgstr ""
 
 #. translators: %s: error message
-#: src/Admin/AdminMenu.php:683
+#: src/Admin/AdminMenu.php:697
 #, php-format
 msgid "Could not reach the Popup Control service (%s)."
 msgstr ""
 
 #. translators: %d: HTTP status code
-#: src/Admin/AdminMenu.php:700
+#: src/Admin/AdminMenu.php:714
 #, php-format
 msgid "The pairing code was rejected (HTTP %d). It may be wrong, expired, or already used - send /connect to the bot again for a new one."
 msgstr ""
 
 #. translators: %s: link to the Telegram Connection page
-#: src/Admin/AdminMenu.php:779
+#: src/Admin/AdminMenu.php:793
 #, php-format
 msgid "This page assumes this site is already connected to the Telegram bot. If not, see %s first."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:786
+#: src/Admin/AdminMenu.php:800
 msgid "Managing popups via Telegram"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:788
+#: src/Admin/AdminMenu.php:802
 msgid "After connecting, Telegram permanently shows two buttons under the chat: \"🔘 Popup\" and \"⭐ Plus\". You never need to type commands for everyday use - /connect and /start are only needed once, to set up or restore the connection."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:792
+#: src/Admin/AdminMenu.php:806
 msgid "Tap \"🔘 Popup\", then tap the \"🔘 Open Popup Editor\" button that appears - it opens directly inside Telegram as a small form with two fields, Title and Description - no chat commands or special formatting required."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:795
+#: src/Admin/AdminMenu.php:809
 msgid "If a popup already exists, both fields are pre-filled with its current title and text so you can simply adjust them."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:798
+#: src/Admin/AdminMenu.php:812
 msgid "Tap \"💾 Save\" to save. Saving again later updates the same popup instead of creating a new one, so you never end up with a growing list of duplicates."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:801
+#: src/Admin/AdminMenu.php:815
 msgid "To turn the popup off (without deleting it), tap the \"🚫 Disable Popup\" button that appears after saving, or simply reply \"disable\". To schedule an automatic disable on a specific date instead, reply with a date like 01.12.27 or 02.06.2027 right after saving - it switches off at 22:00 UTC that day."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:835
+#: src/Admin/AdminMenu.php:849
 msgid "This page explains, in plain language, exactly which data Popup Control sends to its AWS backend when you connect this site to Telegram, so you can accurately describe this in your own site's privacy policy."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:842
+#: src/Admin/AdminMenu.php:856
 msgid "What data is stored, and why"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:843
+#: src/Admin/AdminMenu.php:857
 msgid "When you connect this site to the Telegram bot, the following data is transmitted to and stored in our AWS backend (DynamoDB, region eu-central-1):"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:845
+#: src/Admin/AdminMenu.php:859
 msgid "This site's domain name (e.g. example.com) - so the backend knows which site to manage popups on."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:846
+#: src/Admin/AdminMenu.php:860
 msgid "The Telegram chat ID of the admin who ran /connect - so the backend knows which Telegram chat is allowed to manage this site."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:847
-msgid "A randomly generated installation ID (stored only in this site's own database, not tied to any WordPress user account) - a technical identifier, not personal data on its own."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:848
-msgid "The pairing code, stored encrypted at rest (AES-256-GCM) - it also acts as the access token our backend uses to manage popups on this site."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:849
-msgid "Timestamp and confirmation of the consent given on this page, as a durable record of that consent."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:850
-msgid "The title and description of the popup you manage via Telegram (the \"🔘 Popup\" button/Mini App, or the /popup chat command) - whatever text you choose to include."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:851
-msgid "The current plan (free). It is also stored in this site's own database. If you connected or subscribed before Telegram control became free: additionally the former trial end date and, for subscribers, your Stripe customer ID, subscription ID and subscription status."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:852
-msgid "If you tap a vote button under \"⭐ Plus\" in the bot: one anonymous total per option. Neither your chat ID nor your domain is stored with the vote."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:855
-msgid "Existing subscriptions (Stripe)"
-msgstr ""
-
-#: src/Admin/AdminMenu.php:856
-msgid "Telegram control is free and nothing is sold at the moment. Only subscriptions concluded earlier are still handled by Stripe (Stripe Payments Europe, Ltd.) until they are cancelled; our backend then receives Stripe's webhook events (e.g. \"subscription canceled\") - never any card data. You can cancel via the \"⭐ Plus\" button in Telegram."
-msgstr ""
-
-#: src/Admin/AdminMenu.php:858
-msgid "Purpose and legal basis"
-msgstr ""
-
-#: src/Admin/AdminMenu.php:859
-msgid "This data is processed solely to provide the Telegram-based popup management feature (i.e. to let you create, update, and disable popups by chatting with the bot instead of using wp-admin). The legal basis is your explicit consent, given via the checkbox on the Telegram Connection page (Art. 6(1)(a) GDPR)."
-msgstr ""
-
 #: src/Admin/AdminMenu.php:861
-msgid "Where the data is processed"
+msgid "A randomly generated installation ID (also stored in this site's own database, not tied to any WordPress user account) - a technical identifier, not personal data on its own."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:862
-msgid "Data is stored in AWS data centers in the EU (eu-central-1 / Frankfurt). Telegram itself (Telegram Messenger Inc.) processes the chat messages you send to the bot under its own privacy policy, independent of this plugin."
+msgid "The pairing code, stored encrypted at rest (AES-256-GCM) - it also acts as the access token our backend uses to manage popups on this site."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:863
+msgid "Timestamp and confirmation of the consent given on this page, as a durable record of that consent."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:864
-msgid "Retention and deletion"
+msgid "The current plan (free). It is also stored in this site's own database. If you connected or subscribed before Telegram control became free: additionally the former trial end date and, for subscribers, your Stripe customer ID, subscription ID and subscription status."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:865
-msgid "An unconfirmed pairing code automatically expires and is deleted after 15 minutes. Once confirmed, the connection record is kept until you ask us to delete it. Connecting the same Telegram chat to another site deactivates the previous connection but does not delete its record. To have your data deleted, write to the contact address in our privacy policy (linked on the plugin page on WordPress.org) and name your domain. Uninstalling this plugin (not just deactivating it) permanently deletes all locally stored plugin data, including popups and the connection record, from this site's own database."
+msgid "If you tap a vote button under \"⭐ Plus\" in the bot: one anonymous total per option. Neither your chat ID nor your domain is stored with the vote."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:867
-msgid "External service"
+msgid "The title and description you enter in Telegram are only passed on to this site and stored here, not in our backend."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:868
-msgid "This plugin communicates with our own AWS-hosted backend (not a third-party SaaS product) solely to implement the Telegram popup management feature described above. No data is sent anywhere unless you actively complete the Telegram Connection flow and tick the consent checkbox - nothing is transmitted automatically on plugin activation."
+msgid "If something goes wrong, our backend writes a technical error log. It can contain your domain or a technical ID, but not your Telegram chat ID."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:870
+msgid "Visitors of your website"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:871
+msgid "When a visitor closes a popup, their browser remembers this in its session storage (an entry named \"popup_control_dismissed_\" plus the popup number), so the popup does not reappear in the same tab. The entry stays on the visitor's device, is not sent to us and disappears when the tab is closed. The plugin sets no cookies for visitors and does not track them."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:873
+msgid "Existing subscriptions (Stripe)"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:874
+msgid "Telegram control is free and nothing is sold at the moment. Only subscriptions concluded earlier are still handled by Stripe (Stripe Payments Europe, Ltd.) until they are cancelled; our backend then receives Stripe's webhook events (e.g. \"subscription canceled\") - never any card data. You can cancel via the \"⭐ Plus\" button in Telegram."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:876
+msgid "Purpose and legal basis"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:877
+msgid "This data is processed solely to provide the Telegram-based popup management feature (i.e. to let you create, update, and disable popups by chatting with the bot instead of using wp-admin). The legal basis is your explicit consent, given via the checkbox on the Telegram Connection page (Art. 6(1)(a) GDPR)."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:879
+msgid "Where the data is processed"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:880
+msgid "Data is stored in AWS data centers in the EU (eu-central-1 / Frankfurt). Telegram itself (Telegram Messenger Inc.) processes the chat messages you send to the bot under its own privacy policy, independent of this plugin."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:882
+msgid "Retention and deletion"
 msgstr ""
 
 #: src/Admin/AdminMenu.php:883
+msgid "An unconfirmed pairing code automatically expires and is deleted after 15 minutes. Once confirmed, the connection record is kept until you ask us to delete it. Connecting the same Telegram chat to another site deactivates the previous connection but does not delete its record. To have your data deleted, write to the contact address in our privacy policy (linked on the plugin page on WordPress.org) and name your domain. Uninstalling this plugin (not just deactivating it) permanently deletes all locally stored plugin data, including popups and the connection record, from this site's own database."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:884
+msgid "Error logs are deleted after 30 days. Data deleted from our backend can remain in automatic backups for up to 35 more days."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:886
+msgid "External service"
+msgstr ""
+
+#: src/Admin/AdminMenu.php:887
+msgid "This plugin communicates with our own AWS-hosted backend (not a third-party SaaS product) solely to implement the Telegram popup management feature described above. No data is sent anywhere unless you actively complete the Telegram Connection flow and tick the consent checkbox - nothing is transmitted automatically on plugin activation."
+msgstr ""
+
+#: src/Admin/AdminMenu.php:902
 msgid "Connect this WordPress site to our Telegram bot and change your popup from your phone. You do not need to create your own bot. This step is optional - popups also work without Telegram."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:890
+#: src/Admin/AdminMenu.php:909
 msgid "Free for one website."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:892
+#: src/Admin/AdminMenu.php:911
 msgid "Create, change, schedule and switch off your popup as often as you like - no trial period and no payment details. One Telegram chat controls one website; connecting another one replaces the previous connection."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:899
+#: src/Admin/AdminMenu.php:918
 msgid "Quick start guide"
 msgstr ""
 
 #. translators: %s: the bot's Telegram username, e.g. @wp_popup_control_bot
-#: src/Admin/AdminMenu.php:905
+#: src/Admin/AdminMenu.php:924
 #, php-format
 msgid "Open the Telegram app and use its search to find the user %s."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:911
+#: src/Admin/AdminMenu.php:930
 msgid "Start a chat with it - Telegram automatically sends /start, and the bot replies right away."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:914
+#: src/Admin/AdminMenu.php:933
 msgid "The bot replies with a one-time pairing code. Copy it - it expires after 15 minutes."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:917
+#: src/Admin/AdminMenu.php:936
 msgid "Paste the pairing code below, tick the consent checkbox, and click \"Confirm connection\"."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:920
+#: src/Admin/AdminMenu.php:939
 msgid "This page shows \"Connected\", and the bot shows a \"🔘 Popup\" button. Tap it to create your first popup from your phone."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:924
+#: src/Admin/AdminMenu.php:943
 msgid "If a code expires before you paste it, just send /connect to the bot again - the old code stops working automatically."
 msgstr ""
 
 #. translators: %s: link to the How-To page
-#: src/Admin/AdminMenu.php:930
+#: src/Admin/AdminMenu.php:949
 #, php-format
 msgid "Once connected, see %s for how to create, update, schedule and disable popups from Telegram."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:937 src/Admin/PopupListPage.php:59
+#: src/Admin/AdminMenu.php:956 src/Admin/PopupListPage.php:59
 msgid "Status"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:942
+#: src/Admin/AdminMenu.php:961
 msgid "Connected! Your Telegram bot can now manage popups on this site."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:943
+#: src/Admin/AdminMenu.php:962
 msgid "Connected. Your Telegram bot can now manage popups on this site."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:948
+#: src/Admin/AdminMenu.php:967
 msgid "Not connected yet."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:964
+#: src/Admin/AdminMenu.php:983
 msgid "Pairing code from Telegram"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:967
+#: src/Admin/AdminMenu.php:986
 msgid "Paste the code the bot sent you"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:971
+#: src/Admin/AdminMenu.php:990
 msgid "Consent"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:975
+#: src/Admin/AdminMenu.php:994
 msgid "I agree that this site's domain and the resulting Telegram chat association will be stored on the external AWS backend operated by this plugin's developer, so it can manage popups on this site. Telegram control is free for one website and optional; the rest of this plugin works without it."
 msgstr ""
 
 #. translators: %s: link to the plugin's Privacy & Data page
-#: src/Admin/AdminMenu.php:981
+#: src/Admin/AdminMenu.php:1000
 #, php-format
 msgid "See %s for exactly which data is stored, where, for how long, and how to have it deleted."
 msgstr ""
 
-#: src/Admin/AdminMenu.php:991
+#: src/Admin/AdminMenu.php:1010
 msgid "Reconnect with a new code"
 msgstr ""
 
-#: src/Admin/AdminMenu.php:991
+#: src/Admin/AdminMenu.php:1010
 msgid "Confirm connection"
 msgstr ""
 
@@ -458,15 +475,15 @@ msgstr ""
 msgid "You are not allowed to create popups."
 msgstr ""
 
-#: src/REST/PopupController.php:142
+#: src/REST/PopupController.php:147
 msgid "The field \"disable_at\" is required."
 msgstr ""
 
-#: src/REST/PopupController.php:151
+#: src/REST/PopupController.php:156
 msgid "The field \"disable_at\" is not a valid date/time."
 msgstr ""
 
-#: src/REST/PopupController.php:186 src/REST/PopupController.php:220
-#: src/REST/PopupController.php:230
+#: src/REST/PopupController.php:191 src/REST/PopupController.php:225
+#: src/REST/PopupController.php:235
 msgid "No popup has been created via Telegram yet for this connection."
 msgstr ""
