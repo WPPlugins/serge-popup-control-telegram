@@ -106,6 +106,11 @@ class PopupController
 
             if (!is_wp_error($result)) {
                 TokenAuthenticator::update_telegram_popup_id((int) $connection['id'], (int) $result['id']);
+
+                // The bot asks for an end date after every save and promises
+                // to show the popup indefinitely if that is ignored, so a
+                // date left over from the previous text must not survive.
+                $result = $service->schedule_disable((int) $result['id'], null);
             }
         } else {
             $result = $service->create($input);

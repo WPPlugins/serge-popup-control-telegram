@@ -117,6 +117,18 @@ class PopupService
             'updated_at' => current_time('mysql', true),
         ];
 
+        // A "show until" date that already passed while the popup was off
+        // would make WP-Cron switch a re-enabled popup off within minutes.
+        $current = $this->repository->find($id);
+
+        if (
+            $validated['status'] === 'active'
+            && !empty($current['disable_at'])
+            && $current['disable_at'] <= current_time('mysql', true)
+        ) {
+            $row['disable_at'] = null;
+        }
+
         $result = $this->repository->update($id, $row);
 
         if (is_wp_error($result)) {

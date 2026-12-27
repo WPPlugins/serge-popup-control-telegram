@@ -94,7 +94,7 @@ class AdminMenu
         // the Telegram Mini App's own minimal editor) - deliberately not
         // listed in the menu itself, it's only reachable via the "New
         // Popup" button on the All Popups list page (see PopupListPage).
-        add_submenu_page(
+        $new_popup_hook = add_submenu_page(
             '',
             __('New Popup', 'serge-popup-control-telegram'),
             __('New Popup', 'serge-popup-control-telegram'),
@@ -102,8 +102,9 @@ class AdminMenu
             self::PAGE_NEW_POPUP,
             [$this, 'render_new_popup_page']
         );
+        $this->set_hidden_page_title((string) $new_popup_hook, __('New Popup', 'serge-popup-control-telegram'));
 
-        add_submenu_page(
+        $edit_popup_hook = add_submenu_page(
             '',
             __('Edit Popup', 'serge-popup-control-telegram'),
             __('Edit Popup', 'serge-popup-control-telegram'),
@@ -111,6 +112,7 @@ class AdminMenu
             self::PAGE_EDIT_POPUP,
             [$this, 'render_edit_popup_page']
         );
+        $this->set_hidden_page_title((string) $edit_popup_hook, __('Edit Popup', 'serge-popup-control-telegram'));
 
         add_submenu_page(
             'popup-control',
@@ -150,6 +152,18 @@ class AdminMenu
             self::PAGE_PRIVACY,
             [$this, 'render_privacy_page']
         );
+    }
+
+    /**
+     * Core finds no title for pages without a parent menu, which leaves the
+     * browser tab empty and triggers a PHP deprecation in admin-header.php.
+     */
+    private function set_hidden_page_title(string $hook, string $page_title): void
+    {
+        add_action('load-' . $hook, static function () use ($page_title): void {
+            // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Core offers no API to set the title of a page without a menu entry.
+            $GLOBALS['title'] = $page_title;
+        });
     }
 
     public function render_list_page(): void
@@ -226,6 +240,15 @@ class AdminMenu
                             <textarea id="pc-new-description" name="description" class="large-text" rows="5"></textarea>
                         </td>
                     </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="pc-new-disable-on"><?php esc_html_e('Show until (optional)', 'serge-popup-control-telegram'); ?></label>
+                        </th>
+                        <td>
+                            <input type="date" id="pc-new-disable-on" name="disable_on" min="<?php echo esc_attr(wp_date('Y-m-d')); ?>">
+                            <p class="description"><?php esc_html_e('The popup switches itself off at the end of this day. Leave empty to show it until you disable it.', 'serge-popup-control-telegram'); ?></p>
+                        </td>
+                    </tr>
                 </table>
                 <p class="submit">
                     <button type="submit" class="button button-primary"><?php esc_html_e('Save', 'serge-popup-control-telegram'); ?></button>
@@ -253,8 +276,11 @@ class AdminMenu
 
         $title = isset($_POST['title']) ? sanitize_text_field(wp_unslash($_POST['title'])) : '';
         $description = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
+        $disable_on = isset($_POST['disable_on']) ? sanitize_text_field(wp_unslash($_POST['disable_on'])) : '';
+        $disable_at = self::date_to_disable_at($disable_on);
 
-        $result = (new PopupService())->create([
+        $service = new PopupService();
+        $result = is_wp_error($disable_at) ? $disable_at : $service->create([
             'name' => $title,
             'title' => $title,
             'status' => 'active',
@@ -270,6 +296,10 @@ class AdminMenu
             ],
         ]);
 
+        if (!is_wp_error($result) && $disable_at !== null) {
+            $result = $service->schedule_disable((int) $result['id'], $disable_at);
+        }
+
         if (is_wp_error($result)) {
             set_transient(
                 'popup_control_create_error_' . get_current_user_id(),
@@ -283,7 +313,7 @@ class AdminMenu
             exit;
         }
 
-        wp_safe_redirect(admin_url('admin.php?page=popup-control'));
+        wp_safe_redirect(admin_url('admin.php?page=popup-control&created=1'));
         exit;
     }
 
@@ -337,6 +367,15 @@ class AdminMenu
                             <textarea id="pc-edit-description" name="description" class="large-text" rows="5"><?php echo esc_textarea((string) ($popup['content']['body'] ?? '')); ?></textarea>
                         </td>
                     </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="pc-edit-disable-on"><?php esc_html_e('Show until (optional)', 'serge-popup-control-telegram'); ?></label>
+                        </th>
+                        <td>
+                            <input type="date" id="pc-edit-disable-on" name="disable_on" value="<?php echo esc_attr(self::disable_at_to_date($popup['disable_at'] ?? null)); ?>">
+                            <p class="description"><?php esc_html_e('The popup switches itself off at the end of this day. Leave empty to show it until you disable it.', 'serge-popup-control-telegram'); ?></p>
+                        </td>
+                    </tr>
                 </table>
                 <p class="submit">
                     <button type="submit" class="button button-primary"><?php esc_html_e('Save', 'serge-popup-control-telegram'); ?></button>
@@ -371,16 +410,26 @@ class AdminMenu
         $title = isset($_POST['title']) ? sanitize_text_field(wp_unslash($_POST['title'])) : '';
         $description = isset($_POST['description']) ? sanitize_textarea_field(wp_unslash($_POST['description'])) : '';
 
+        $disable_on = isset($_POST['disable_on']) ? sanitize_text_field(wp_unslash($_POST['disable_on'])) : '';
+        // Only touch the schedule when the date was really changed, so a
+        // time set via Telegram survives an edit of the text.
+        $date_changed = $disable_on !== self::disable_at_to_date($existing['disable_at'] ?? null);
+        $disable_at = $date_changed ? self::date_to_disable_at($disable_on) : null;
+
         $content = is_array($existing['content'] ?? null) ? $existing['content'] : [];
         $content['body'] = $description;
 
-        $result = $service->update($id, [
+        $result = is_wp_error($disable_at) ? $disable_at : $service->update($id, [
             'name' => (string) ($existing['name'] ?? $title),
             'title' => $title,
             'status' => (string) ($existing['status'] ?? 'inactive'),
             'content' => $content,
             'display_rules' => is_array($existing['display_rules'] ?? null) ? $existing['display_rules'] : [],
         ]);
+
+        if (!is_wp_error($result) && $date_changed) {
+            $result = $service->schedule_disable($id, $disable_at);
+        }
 
         if (is_wp_error($result)) {
             set_transient(
@@ -397,6 +446,37 @@ class AdminMenu
 
         wp_safe_redirect(admin_url('admin.php?page=popup-control'));
         exit;
+    }
+
+    /**
+     * Converts a "show until" date (site time zone) into the UTC datetime
+     * at which the popup is switched off: the end of that day.
+     *
+     * @return string|null|\WP_Error Null when no date was given.
+     */
+    private static function date_to_disable_at(string $date)
+    {
+        if ($date === '') {
+            return null;
+        }
+
+        $day = \DateTimeImmutable::createFromFormat('!Y-m-d', $date, wp_timezone());
+
+        if ($day === false || $day->format('Y-m-d') !== $date) {
+            return new \WP_Error('popup_control_invalid_date', __('Please enter a valid date.', 'serge-popup-control-telegram'));
+        }
+
+        if ($date < wp_date('Y-m-d')) {
+            return new \WP_Error('popup_control_past_date', __('The "Show until" date must not be in the past.', 'serge-popup-control-telegram'));
+        }
+
+        return $day->setTime(23, 59, 59)->setTimezone(new \DateTimeZone('UTC'))->format('Y-m-d H:i:s');
+    }
+
+    /** Y-m-d in the site's time zone, or '' when nothing is scheduled. */
+    private static function disable_at_to_date(?string $disable_at): string
+    {
+        return $disable_at ? (string) get_date_from_gmt($disable_at, 'Y-m-d') : '';
     }
 
     /**
@@ -423,8 +503,9 @@ class AdminMenu
     }
 
     /**
-     * Sends the admin straight to the connection page once, right after
-     * activation, so they immediately see what to do next.
+     * Sends the admin straight to the "New Popup" form once, right after
+     * activation: it works without any account and shows the benefit
+     * immediately. Sites that already have popups land on the list.
      */
     public function maybe_redirect_after_activation(): void
     {
@@ -439,13 +520,14 @@ class AdminMenu
             return;
         }
 
-        wp_safe_redirect(admin_url('admin.php?page=' . self::PAGE_CONNECT));
+        $page = (new PopupService())->all() === [] ? self::PAGE_NEW_POPUP : 'popup-control';
+        wp_safe_redirect(admin_url('admin.php?page=' . $page));
         exit;
     }
 
     /**
-     * Shows a persistent reminder throughout wp-admin until the site is
-     * actually connected (status = active).
+     * Points out the optional Telegram connection on the popup list until
+     * the site is connected (status = active).
      */
     public function maybe_render_connection_notice(): void
     {
@@ -454,8 +536,8 @@ class AdminMenu
         }
 
         $screen = function_exists('get_current_screen') ? get_current_screen() : null;
-        // Only show on this plugin's own admin screens (never sitewide), and not on the connect page itself.
-        if (!$screen || strpos((string) $screen->id, 'popup-control') === false || strpos((string) $screen->id, self::PAGE_CONNECT) !== false) {
+        // Only show on this plugin's popup list (never sitewide, nor while filling in a form).
+        if (!$screen || $screen->id !== 'toplevel_page_popup-control') {
             return;
         }
 
@@ -471,8 +553,8 @@ class AdminMenu
                 <?php
                 printf(
                     /* translators: %s: link to the connection page */
-                    esc_html__('Popup Control is not connected to Telegram yet. %s to control popups remotely.', 'serge-popup-control-telegram'),
-                    '<a href="' . esc_url($url) . '">' . esc_html__('Connect this site now', 'serge-popup-control-telegram') . '</a>'
+                    esc_html__('Want to change your popup from your phone? %s - optional and free for one website.', 'serge-popup-control-telegram'),
+                    '<a href="' . esc_url($url) . '">' . esc_html__('Connect Telegram', 'serge-popup-control-telegram') . '</a>'
                 );
                 ?>
             </p>
@@ -490,7 +572,7 @@ class AdminMenu
         // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only UI flag used only to decide which stored error message to display; no action is performed based on it.
         } elseif (!empty($_GET['confirm_failed'])) {
             $key = 'popup_control_confirm_error_' . get_current_user_id();
-            $error = get_transient($key) ?: __('Could not confirm the pairing code with the AWS backend.', 'serge-popup-control-telegram');
+            $error = get_transient($key) ?: __('Could not confirm the pairing code.', 'serge-popup-control-telegram');
             delete_transient($key);
         }
 
@@ -554,12 +636,9 @@ class AdminMenu
 
         // AWS confirmed synchronously, so the local row can be created as
         // already active - no separate callback from AWS is needed. AWS's
-        // response also carries the freshly started free-trial state
-        // (plan + trial_ends_at), which is mirrored here purely so this
-        // page can show it without an extra round-trip - AWS/Stripe (via
-        // the webhook, see /docs/stripe-billing-architecture.md) remain
-        // the sole source of truth for whether Telegram Control features
-        // actually still work.
+        // response also carries the plan, mirrored here for information
+        // only. trial_ends_at is no longer sent (Telegram control is free)
+        // and stays null for new connections.
         update_option(self::OPTION_CONSENT_GIVEN_AT, current_time('mysql', true));
 
         global $wpdb;
@@ -571,7 +650,7 @@ class AdminMenu
                 'label' => $domain,
                 'access_token_hash' => hash('sha256', $pairing_code),
                 'status' => 'active',
-                'plan' => $result['plan'] ?? 'FREE_TRIAL',
+                'plan' => $result['plan'] ?? 'FREE',
                 'trial_ends_at' => $result['trial_ends_at'],
                 'created_at' => current_time('mysql', true),
             ],
@@ -615,7 +694,7 @@ class AdminMenu
             return [
                 'error' => sprintf(
                     /* translators: %s: error message */
-                    __('Could not reach the AWS backend (%s).', 'serge-popup-control-telegram'),
+                    __('Could not reach the Popup Control service (%s).', 'serge-popup-control-telegram'),
                     $response->get_error_message()
                 ),
                 'plan' => null,
@@ -632,7 +711,7 @@ class AdminMenu
             return [
                 'error' => $message ?? sprintf(
                     /* translators: %d: HTTP status code */
-                    __('The AWS backend rejected the pairing code (HTTP %d). It may be wrong, expired, or already used - send /connect to the bot again for a new one.', 'serge-popup-control-telegram'),
+                    __('The pairing code was rejected (HTTP %d). It may be wrong, expired, or already used - send /connect to the bot again for a new one.', 'serge-popup-control-telegram'),
                     $status_code
                 ),
                 'plan' => null,
@@ -640,7 +719,8 @@ class AdminMenu
             ];
         }
 
-        // AWS returns { status, installation_id, plan, trial_ends_at } on
+        // AWS returns { status, installation_id, plan } (older backends
+        // also trial_ends_at) on
         // success (see handlers/confirmConnection.ts) - trial_ends_at is an
         // ISO-8601 UTC timestamp, converted to MySQL DATETIME (UTC, matching
         // current_time('mysql', true) used elsewhere in this class) for
@@ -652,7 +732,7 @@ class AdminMenu
 
         return [
             'error' => null,
-            'plan' => is_array($body) && isset($body['plan']) ? (string) $body['plan'] : 'FREE_TRIAL',
+            'plan' => is_array($body) && isset($body['plan']) ? (string) $body['plan'] : 'FREE',
             'trial_ends_at' => $trial_ends_at_mysql,
         ];
     }
@@ -697,8 +777,7 @@ class AdminMenu
 
     /**
      * Day-to-day usage guide for once the site is already connected:
-     * creating/updating/scheduling/disabling popups via the bot, and what
-     * to expect from the free-trial reminder. Deliberately separate from
+     * creating/updating/scheduling/disabling popups via the bot. Deliberately separate from
      * render_connect_panel() (the one-time pairing flow), and linked from
      * there once available.
      */
@@ -720,7 +799,7 @@ class AdminMenu
             <div class="card" style="max-width:900px;margin-bottom:1.5em;">
                 <h2><?php esc_html_e('Managing popups via Telegram', 'serge-popup-control-telegram'); ?></h2>
                 <p>
-                    <?php esc_html_e('After connecting, Telegram permanently shows two buttons under the chat: "🔘 Popup" and "💳 Abo". You never need to type commands for everyday use - /connect and /start are only needed once, to set up or restore the connection.', 'serge-popup-control-telegram'); ?>
+                    <?php esc_html_e('After connecting, Telegram permanently shows two buttons under the chat: "🔘 Popup" and "⭐ Plus". You never need to type commands for everyday use - /connect and /start are only needed once, to set up or restore the connection.', 'serge-popup-control-telegram'); ?>
                 </p>
                 <ol style="font-size:1.05em;line-height:1.8;">
                     <li>
@@ -738,21 +817,6 @@ class AdminMenu
                 </ol>
             </div>
 
-            <div class="card" style="max-width:900px;margin-bottom:1.5em;">
-                <h2><?php esc_html_e('Free trial and subscription', 'serge-popup-control-telegram'); ?></h2>
-                <p>
-                    <?php esc_html_e('You can use Telegram Control free of charge for the first 30 days after connecting - no obligation. If you\'d like to keep managing popups via Telegram afterwards, the bot sends a reminder with a Stripe payment link around day 25 so you can continue for 2,49 € / month. Choosing not to subscribe simply means the Telegram-based remote control becomes unavailable once the 30 days are over - your popups themselves keep running on your site unaffected.', 'serge-popup-control-telegram'); ?>
-                </p>
-                <p>
-                    <?php
-                    printf(
-                        /* translators: %s: link to the Telegram Connection page */
-                        esc_html__('Your current plan and trial end date are shown on the %s page.', 'serge-popup-control-telegram'),
-                        '<a href="' . esc_url(admin_url('admin.php?page=' . self::PAGE_CONNECT)) . '">' . esc_html__('Telegram Connection', 'serge-popup-control-telegram') . '</a>'
-                    );
-                    ?>
-                </p>
-            </div>
         </div>
         <?php
     }
@@ -798,11 +862,12 @@ class AdminMenu
             <li><?php esc_html_e('The pairing code, stored encrypted at rest (AES-256-GCM) - it also acts as the access token our backend uses to manage popups on this site.', 'serge-popup-control-telegram'); ?></li>
             <li><?php esc_html_e('Timestamp and confirmation of the consent given on this page, as a durable record of that consent.', 'serge-popup-control-telegram'); ?></li>
             <li><?php esc_html_e('The title and description of the popup you manage via Telegram (the "🔘 Popup" button/Mini App, or the /popup chat command) - whatever text you choose to include.', 'serge-popup-control-telegram'); ?></li>
-            <li><?php esc_html_e('Billing/subscription state for the Telegram bot feature: your free-trial end date, current plan (free trial, active subscription, or expired), and - once you subscribe via the Stripe payment link sent by the bot - your Stripe customer ID and subscription ID. No card or payment details are ever sent to or stored by us; Stripe processes and stores all payment data directly under its own privacy policy. The plan and trial end date are also mirrored into this site\'s own database purely to display them on this page - see below.', 'serge-popup-control-telegram'); ?></li>
+            <li><?php esc_html_e('The current plan (free). It is also stored in this site\'s own database. If you connected or subscribed before Telegram control became free: additionally the former trial end date and, for subscribers, your Stripe customer ID, subscription ID and subscription status.', 'serge-popup-control-telegram'); ?></li>
+            <li><?php esc_html_e('If you tap a vote button under "⭐ Plus" in the bot: one anonymous total per option. Neither your chat ID nor your domain is stored with the vote.', 'serge-popup-control-telegram'); ?></li>
         </ul>
 
-        <h2><?php esc_html_e('Subscribing via Stripe', 'serge-popup-control-telegram'); ?></h2>
-        <p><?php esc_html_e('Shortly before your free trial ends, the Telegram bot sends a Stripe Payment Link so you can subscribe. That link includes your installation ID as a public (non-secret) reference so Stripe\'s payment confirmation can be matched back to your connection. Stripe (Stripe Payments Europe, Ltd.) then handles checkout, recurring billing, invoicing and payment retries itself; our backend only receives Stripe\'s webhook events (e.g. "payment completed", "subscription canceled") to update your plan status accordingly - never any card data.', 'serge-popup-control-telegram'); ?></p>
+        <h2><?php esc_html_e('Existing subscriptions (Stripe)', 'serge-popup-control-telegram'); ?></h2>
+        <p><?php esc_html_e('Telegram control is free and nothing is sold at the moment. Only subscriptions concluded earlier are still handled by Stripe (Stripe Payments Europe, Ltd.) until they are cancelled; our backend then receives Stripe\'s webhook events (e.g. "subscription canceled") - never any card data. You can cancel via the "⭐ Plus" button in Telegram.', 'serge-popup-control-telegram'); ?></p>
 
         <h2><?php esc_html_e('Purpose and legal basis', 'serge-popup-control-telegram'); ?></h2>
         <p><?php esc_html_e('This data is processed solely to provide the Telegram-based popup management feature (i.e. to let you create, update, and disable popups by chatting with the bot instead of using wp-admin). The legal basis is your explicit consent, given via the checkbox on the Telegram Connection page (Art. 6(1)(a) GDPR).', 'serge-popup-control-telegram'); ?></p>
@@ -811,93 +876,11 @@ class AdminMenu
         <p><?php esc_html_e('Data is stored in AWS data centers in the EU (eu-central-1 / Frankfurt). Telegram itself (Telegram Messenger Inc.) processes the chat messages you send to the bot under its own privacy policy, independent of this plugin.', 'serge-popup-control-telegram'); ?></p>
 
         <h2><?php esc_html_e('Retention and deletion', 'serge-popup-control-telegram'); ?></h2>
-        <p><?php esc_html_e('An unconfirmed pairing code automatically expires and is deleted after 15 minutes. Once confirmed, the connection record is kept for as long as the connection stays active. You can disconnect at any time by sending a fresh /connect command in Telegram; the previous connection is deactivated. Uninstalling this plugin (not just deactivating it) permanently deletes all locally stored plugin data, including popups and the connection record, from this site\'s own database.', 'serge-popup-control-telegram'); ?></p>
+        <p><?php esc_html_e('An unconfirmed pairing code automatically expires and is deleted after 15 minutes. Once confirmed, the connection record is kept until you ask us to delete it. Connecting the same Telegram chat to another site deactivates the previous connection but does not delete its record. To have your data deleted, write to the contact address in our privacy policy (linked on the plugin page on WordPress.org) and name your domain. Uninstalling this plugin (not just deactivating it) permanently deletes all locally stored plugin data, including popups and the connection record, from this site\'s own database.', 'serge-popup-control-telegram'); ?></p>
 
         <h2><?php esc_html_e('External service', 'serge-popup-control-telegram'); ?></h2>
         <p><?php esc_html_e('This plugin communicates with our own AWS-hosted backend (not a third-party SaaS product) solely to implement the Telegram popup management feature described above. No data is sent anywhere unless you actively complete the Telegram Connection flow and tick the consent checkbox - nothing is transmitted automatically on plugin activation.', 'serge-popup-control-telegram'); ?></p>
         <?php
-    }
-
-    /**
-     * Shows the free-trial countdown / subscription status right under
-     * the "Connected" notice on the Telegram Connection page. `plan` and
-     * `trial_ends_at` are a local mirror of what AWS returned at the time
-     * this connection was confirmed (see confirm_connection_with_aws());
-     * AWS/Stripe remain the actual source of truth for whether Telegram
-     * Control features work (see /docs/stripe-billing-architecture.md) -
-     * this is purely informational so the admin knows what to expect
-     * without having to open Telegram.
-     *
-     * @param array<string, mixed> $connection
-     */
-    private function render_plan_status(array $connection): void
-    {
-        $plan = $connection['plan'] ?? 'FREE_TRIAL';
-        $trial_ends_at = $connection['trial_ends_at'] ?? null;
-
-        if ($plan === 'PRO') {
-            ?>
-            <div class="notice notice-success inline">
-                <p><?php esc_html_e('Subscription active (2,49 € / month, billed by Stripe). Telegram Control keeps working without interruption.', 'serge-popup-control-telegram'); ?></p>
-            </div>
-            <?php
-            return;
-        }
-
-        if ($plan === 'EXPIRED') {
-            ?>
-            <div class="notice notice-warning inline">
-                <p>
-                    <?php esc_html_e('Your existing popups keep running exactly as they are. To manage them via Telegram again, activate the 2,49 € / month subscription - tap the "💳 Abo" button in Telegram to get the Stripe payment link.', 'serge-popup-control-telegram'); ?>
-                </p>
-            </div>
-            <?php
-            return;
-        }
-
-        // FREE_TRIAL (or unknown/legacy rows without a plan yet).
-        if (!is_string($trial_ends_at) || $trial_ends_at === '') {
-            return;
-        }
-
-        $trial_ends_timestamp = strtotime($trial_ends_at . ' UTC');
-
-        if ($trial_ends_timestamp === false) {
-            return;
-        }
-
-        $days_remaining = (int) ceil(($trial_ends_timestamp - time()) / DAY_IN_SECONDS);
-        $trial_end_date = wp_date(get_option('date_format'), $trial_ends_timestamp);
-
-        if ($days_remaining > 0) {
-            ?>
-            <div class="notice notice-info inline">
-                <p>
-                    <?php
-                    printf(
-                        esc_html(
-                            /* translators: 1: number of days remaining, 2: formatted date */
-                            _n(
-                                'Telegram Control is included free of charge for %1$d more day (until %2$s). Afterwards, a 2,49 € / month subscription keeps it active - your popups themselves keep running either way. The bot will send a Stripe payment link around day 25.',
-                                'Telegram Control is included free of charge for %1$d more days (until %2$s). Afterwards, a 2,49 € / month subscription keeps it active - your popups themselves keep running either way. The bot will send a Stripe payment link around day 25.',
-                                $days_remaining,
-                                'serge-popup-control-telegram'
-                            )
-                        ),
-                        esc_html((string) $days_remaining),
-                        esc_html($trial_end_date)
-                    );
-                    ?>
-                </p>
-            </div>
-            <?php
-        } else {
-            ?>
-            <div class="notice notice-warning inline">
-                <p><?php esc_html_e('The included free period has just ended. Your popups keep running unchanged - to manage them via Telegram again, tap the "💳 Abo" button in Telegram to get the Stripe payment link (2,49 € / month).', 'serge-popup-control-telegram'); ?></p>
-            </div>
-            <?php
-        }
     }
 
     private function render_connect_panel(?string $error): void
@@ -911,16 +894,16 @@ class AdminMenu
             <h1><?php esc_html_e('Telegram Connection', 'serge-popup-control-telegram'); ?></h1>
             <p>
                 <?php esc_html_e(
-                    'Connect this WordPress site to your Telegram bot so you can create and edit popups right from Telegram, using simple "🔘 Popup" / "💳 Abo" buttons instead of chat commands. The pairing code is generated by the bot, not by WordPress - this is what keeps the whole thing secure.',
+                    'Connect this WordPress site to our Telegram bot and change your popup from your phone. You do not need to create your own bot. This step is optional - popups also work without Telegram.',
                     'serge-popup-control-telegram'
                 ); ?>
             </p>
 
             <div class="notice notice-info inline" style="max-width:900px;">
                 <p>
-                    <strong><?php esc_html_e('Try Telegram Control free for 30 days.', 'serge-popup-control-telegram'); ?></strong>
+                    <strong><?php esc_html_e('Free for one website.', 'serge-popup-control-telegram'); ?></strong>
                     <?php esc_html_e(
-                        'Connecting takes no payment details. For the first 30 days, you can freely create, update, schedule and disable popups by chatting with the bot - completely optional and at no cost. If you find it useful and would like to keep using it afterwards, the bot sends a Stripe payment link around day 25 so you can continue for 2,49 € / month; there is no obligation to subscribe. Your popups themselves are never affected either way - they keep running on your site exactly as configured. Simply choosing not to subscribe only means the Telegram-based remote control becomes unavailable once the 30 days are over.',
+                        'Create, change, schedule and switch off your popup as often as you like - no trial period and no payment details. One Telegram chat controls one website; connecting another one replaces the previous connection.',
                         'serge-popup-control-telegram'
                     ); ?>
                 </p>
@@ -939,16 +922,16 @@ class AdminMenu
                         ?>
                     </li>
                     <li>
-                        <?php esc_html_e('Start a chat with it - Telegram automatically sends /start, and the bot replies right away with a permanent "🔘 Popup" / "💳 Abo" menu you\'ll use afterwards.', 'serge-popup-control-telegram'); ?>
+                        <?php esc_html_e('Start a chat with it - Telegram automatically sends /start, and the bot replies right away.', 'serge-popup-control-telegram'); ?>
                     </li>
                     <li>
                         <?php esc_html_e('The bot replies with a one-time pairing code. Copy it - it expires after 15 minutes.', 'serge-popup-control-telegram'); ?>
                     </li>
                     <li>
-                        <?php esc_html_e('Paste the pairing code below, tick the consent checkbox, and click "Confirm connection". This starts your 30-day free trial - no payment details required.', 'serge-popup-control-telegram'); ?>
+                        <?php esc_html_e('Paste the pairing code below, tick the consent checkbox, and click "Confirm connection".', 'serge-popup-control-telegram'); ?>
                     </li>
                     <li>
-                        <?php esc_html_e('This page immediately shows "Connected" once the code is accepted, together with the date your free trial ends.', 'serge-popup-control-telegram'); ?>
+                        <?php esc_html_e('This page shows "Connected", and the bot shows a "🔘 Popup" button. Tap it to create your first popup from your phone.', 'serge-popup-control-telegram'); ?>
                     </li>
                 </ol>
                 <p class="description">
@@ -974,7 +957,6 @@ class AdminMenu
                             : esc_html__('Connected. Your Telegram bot can now manage popups on this site.', 'serge-popup-control-telegram'); ?>
                     </p>
                 </div>
-                <?php $this->render_plan_status($connection); ?>
             <?php else : ?>
                 <div class="notice notice-info inline">
                     <p><?php esc_html_e('Not connected yet.', 'serge-popup-control-telegram'); ?></p>
@@ -1004,7 +986,7 @@ class AdminMenu
                         <td>
                             <label for="pc-consent">
                                 <input type="checkbox" id="pc-consent" name="consent" value="1" required>
-                                <?php esc_html_e('I agree that this site\'s domain and the resulting Telegram chat association will be stored on the external AWS backend operated by this plugin\'s developer, so it can manage popups on this site. I understand this external service is free for the first 30 days and costs €2.49/month afterwards (cancellable anytime via the "💳 Abo" button in Telegram); if I don\'t subscribe, Telegram-based popup management simply stops - the rest of this plugin keeps working for free.', 'serge-popup-control-telegram'); ?>
+                                <?php esc_html_e('I agree that this site\'s domain and the resulting Telegram chat association will be stored on the external AWS backend operated by this plugin\'s developer, so it can manage popups on this site. Telegram control is free for one website and optional; the rest of this plugin works without it.', 'serge-popup-control-telegram'); ?>
                             </label>
                             <p class="description">
                                 <?php

@@ -143,7 +143,7 @@ class PopupRepository
 
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- see find() above for rationale.
         $rows = $wpdb->get_results(
-            $wpdb->prepare('SELECT id, name, status, title, content, updated_at FROM %i ORDER BY updated_at DESC', $table),
+            $wpdb->prepare('SELECT id, name, status, title, content, disable_at, updated_at FROM %i ORDER BY updated_at DESC', $table),
             ARRAY_A
         );
 

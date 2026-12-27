@@ -153,7 +153,9 @@ class Plugin
     {
         $schedules[self::CRON_INTERVAL] = [
             'interval' => 5 * MINUTE_IN_SECONDS,
-            'display' => __('Every 5 minutes (Popup Control)', 'serge-popup-control-telegram'),
+            // Not translated on purpose: this filter runs before `init`, where
+            // loading translations triggers a notice since WordPress 6.7.
+            'display' => 'Every 5 minutes (Popup Control)',
         ];
 
         return $schedules;

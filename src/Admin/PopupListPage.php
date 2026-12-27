@@ -27,8 +27,17 @@ class PopupListPage
             <h1 class="wp-heading-inline"><?php esc_html_e('Popups', 'serge-popup-control-telegram'); ?></h1>
             <a href="<?php echo esc_url($new_popup_url); ?>" class="page-title-action"><?php esc_html_e('New Popup', 'serge-popup-control-telegram'); ?></a>
             <hr class="wp-header-end" />
+            <?php // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only UI flag; no action is performed based on it. ?>
+            <?php if (!empty($_GET['created'])) : ?>
+                <div class="notice notice-success is-dismissible">
+                    <p>
+                        <?php esc_html_e('Your popup is live.', 'serge-popup-control-telegram'); ?>
+                        <a href="<?php echo esc_url(home_url('/')); ?>" target="_blank" rel="noopener"><?php esc_html_e('View it on your website', 'serge-popup-control-telegram'); ?></a>
+                    </p>
+                </div>
+            <?php endif; ?>
             <p class="description">
-                <?php esc_html_e('Create popups here or by sending /popup to the Telegram bot. Use the Enable/Disable action below to control which one is currently shown on the site.', 'serge-popup-control-telegram'); ?>
+                <?php esc_html_e('One popup is shown on your website at a time. Enabling a popup switches the others off.', 'serge-popup-control-telegram'); ?>
             </p>
 
             <?php if (empty($popups)) : ?>
@@ -48,6 +57,7 @@ class PopupListPage
                             <th><?php esc_html_e('Title', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Description', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Status', 'serge-popup-control-telegram'); ?></th>
+                            <th><?php esc_html_e('Show until', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Updated', 'serge-popup-control-telegram'); ?></th>
                             <th><?php esc_html_e('Action', 'serge-popup-control-telegram'); ?></th>
                         </tr>
@@ -72,7 +82,12 @@ class PopupListPage
                             <tr>
                                 <td><?php echo esc_html($popup['title'] ?? ''); ?></td>
                                 <td><?php echo esc_html(wp_trim_words($description, 25)); ?></td>
-                                <td><?php echo esc_html($status); ?></td>
+                                <td><?php echo $is_active
+                                    ? esc_html__('Active', 'serge-popup-control-telegram')
+                                    : esc_html__('Inactive', 'serge-popup-control-telegram'); ?></td>
+                                <td><?php echo !empty($popup['disable_at'])
+                                    ? esc_html(get_date_from_gmt($popup['disable_at'], (string) get_option('date_format')))
+                                    : '&ndash;'; ?></td>
                                 <td><?php echo esc_html($popup['updated_at'] ?? ''); ?></td>
                                 <td>
                                     <a href="<?php echo esc_url($edit_url); ?>" class="button button-small">
