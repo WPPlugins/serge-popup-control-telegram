@@ -1,8 +1,8 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: Serge Popup Control for Telegram 1.4.1\n"
+"Project-Id-Version: Serge Popup Control for Telegram 1.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:38+0100\n"
+"POT-Creation-Date: 2026-12-27 18:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -279,15 +279,15 @@ msgstr "Erstelle, ändere, plane und deaktiviere dein Popup, so oft du möchtest
 msgid "Quick start guide"
 msgstr "Kurzanleitung"
 
-#. translators: %s: the bot's Telegram username, e.g. @wp_popup_control_bot
+#. translators: %s: the bot's Telegram username, e.g. @wp_popup_control_bot, linked to the bot
 #: src/Admin/AdminMenu.php:924
 #, php-format
-msgid "Open the Telegram app and use its search to find the user %s."
-msgstr "Öffne die Telegram-App und suche dort nach %s."
+msgid "Open our bot %s in Telegram: click the link, or type exactly this name into the Telegram search on your phone."
+msgstr "Öffne unseren Bot %s in Telegram: Klicke auf den Link oder gib genau diesen Namen am Handy in die Telegram-Suche ein."
 
 #: src/Admin/AdminMenu.php:930
-msgid "Start a chat with it - Telegram automatically sends /start, and the bot replies right away."
-msgstr "Starte einen Chat. Telegram sendet automatisch /start, und der Bot antwortet sofort."
+msgid "Tap \"Start\". If you do not see that button, send /connect to the bot."
+msgstr "Tippe auf „Starten“. Falls du den Button nicht siehst, sende /connect an den Bot."
 
 #: src/Admin/AdminMenu.php:933
 msgid "The bot replies with a one-time pairing code. Copy it - it expires after 15 minutes."
@@ -481,3 +481,5 @@ msgstr "Das Feld „disable_at“ enthält kein gültiges Datum."
 #: src/REST/PopupController.php:235
 msgid "No popup has been created via Telegram yet for this connection."
 msgstr "Über diese Verbindung wurde noch kein Popup in Telegram erstellt."
+
+#, php-format

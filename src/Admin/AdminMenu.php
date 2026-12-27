@@ -920,14 +920,14 @@ class AdminMenu
                     <li>
                         <?php
                         printf(
-                            /* translators: %s: the bot's Telegram username, e.g. @wp_popup_control_bot */
-                            esc_html__('Open the Telegram app and use its search to find the user %s.', 'serge-popup-control-telegram'),
-                            '<code>@' . esc_html(self::TELEGRAM_BOT_USERNAME) . '</code>'
+                            /* translators: %s: the bot's Telegram username, e.g. @wp_popup_control_bot, linked to the bot */
+                            esc_html__('Open our bot %s in Telegram: click the link, or type exactly this name into the Telegram search on your phone.', 'serge-popup-control-telegram'),
+                            '<a href="' . esc_url('https://t.me/' . self::TELEGRAM_BOT_USERNAME) . '" target="_blank" rel="noopener noreferrer"><strong>@' . esc_html(self::TELEGRAM_BOT_USERNAME) . '</strong></a>'
                         );
                         ?>
                     </li>
                     <li>
-                        <?php esc_html_e('Start a chat with it - Telegram automatically sends /start, and the bot replies right away.', 'serge-popup-control-telegram'); ?>
+                        <?php esc_html_e('Tap "Start". If you do not see that button, send /connect to the bot.', 'serge-popup-control-telegram'); ?>
                     </li>
                     <li>
                         <?php esc_html_e('The bot replies with a one-time pairing code. Copy it - it expires after 15 minutes.', 'serge-popup-control-telegram'); ?>

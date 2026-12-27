@@ -6,9 +6,9 @@
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: Serge Popup Control for Telegram 1.4.1\n"
+"Project-Id-Version: Serge Popup Control for Telegram 1.4.2\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 18:38+0100\n"
+"POT-Creation-Date: 2026-12-27 18:59+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -285,14 +285,14 @@ msgstr ""
 msgid "Quick start guide"
 msgstr ""
 
-#. translators: %s: the bot's Telegram username, e.g. @wp_popup_control_bot
+#. translators: %s: the bot's Telegram username, e.g. @wp_popup_control_bot, linked to the bot
 #: src/Admin/AdminMenu.php:924
 #, php-format
-msgid "Open the Telegram app and use its search to find the user %s."
+msgid "Open our bot %s in Telegram: click the link, or type exactly this name into the Telegram search on your phone."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:930
-msgid "Start a chat with it - Telegram automatically sends /start, and the bot replies right away."
+msgid "Tap \"Start\". If you do not see that button, send /connect to the bot."
 msgstr ""
 
 #: src/Admin/AdminMenu.php:933

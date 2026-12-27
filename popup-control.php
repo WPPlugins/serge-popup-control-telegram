@@ -3,7 +3,7 @@
  * Plugin Name: Serge Popup Control for Telegram - Holiday & Announcement Popup
  * Plugin URI:  https://gitlab.com/sergeyonny/popup-control-for-telegram
  * Description: Show a notice popup for holidays, closed days or offers and let it switch itself off. Manage it in wp-admin or, optionally, from your phone via Telegram (free for one website, uses our external backend).
- * Version:     1.4.1
+ * Version:     1.4.2
  * Requires at least: 6.2
  * Requires PHP: 8.2
  * Author:      Serge Rotärmel
@@ -18,7 +18,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('POPUP_CONTROL_VERSION', '1.4.1');
+define('POPUP_CONTROL_VERSION', '1.4.2');
 define('POPUP_CONTROL_FILE', __FILE__);
 define('POPUP_CONTROL_DIR', plugin_dir_path(__FILE__));
 define('POPUP_CONTROL_URL', plugin_dir_url(__FILE__));

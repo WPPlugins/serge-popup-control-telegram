@@ -4,7 +4,7 @@ Tags: popup, announcement, holiday notice, opening hours, telegram
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.4.1
+Stable tag: 1.4.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,8 +37,8 @@ We are thinking about a paid "Plus" version for people who manage several websit
 
 = Connect Telegram =
 
-1. Open "Popup Control" -> "Telegram Connection" and start a chat with the bot named there.
-2. The bot sends you a code. Paste it into the page, tick the consent checkbox and confirm.
+1. Open our bot [@wp_popup_control_bot](https://t.me/wp_popup_control_bot) in Telegram and tap "Start". You can also type exactly this name into the Telegram search.
+2. The bot sends you a code. In WordPress, open "Popup Control" -> "Telegram Connection", paste the code, tick the consent checkbox and confirm.
 3. Tap "🔘 Popup" in Telegram, enter title and text, save.
 
 Videos: [Connect the plugin to Telegram](https://youtu.be/i62oVnitrkE), [Create and manage your popup in Telegram](https://youtu.be/LpeyQ9sYs-k)
@@ -83,7 +83,7 @@ Telegram control is optional and requires an external service operated by the pl
 
 1. Install and activate the plugin. The "New Popup" form opens.
 2. Enter a title and a text, choose a "Show until" date if you like, and save. The popup is live.
-3. Optional: go to Popup Control -> Telegram Connection to change it from your phone.
+3. Optional: to change it from your phone, open our bot [@wp_popup_control_bot](https://t.me/wp_popup_control_bot) in Telegram, tap "Start" and paste the code you receive under Popup Control -> Telegram Connection.
 
 == Frequently Asked Questions ==
 
@@ -97,7 +97,7 @@ No. Everything can be done in wp-admin without an account.
 
 = Do I have to register my own Telegram bot? =
 
-No. You start a chat with our bot and paste its code into the plugin.
+No. You start a chat with our bot [@wp_popup_control_bot](https://t.me/wp_popup_control_bot) and paste its code into the plugin.
 
 = Can I show several popups at once? =
 
@@ -119,6 +119,9 @@ Not yet. Connecting another website replaces the previous connection.
 4. The editor inside Telegram.
 
 == Changelog ==
+
+= 1.4.2 =
+* The Telegram bot @wp_popup_control_bot is now named and linked on the plugin page and in the "Telegram Connection" guide.
 
 = 1.4.1 =
 * Corrected and extended the privacy text: installation ID, popup text, session storage for visitors, error logs and backups.
